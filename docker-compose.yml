@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: gestireactifs-db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: gestireactifs
+      MARIADB_USER: gestireactifs_user
+      MARIADB_PASSWORD: gestireactifs_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - gestireactifs-network
+
+volumes:
+  mariadb_data:
+
+networks:
+  gestireactifs-network:
+    driver: bridge
+

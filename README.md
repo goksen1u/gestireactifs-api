@@ -1,0 +1,113 @@
+# gestireactifs-api
+
+API REST de gestion des stocks de réactifs de laboratoire, développée avec Bun, Hono et TypeORM.
+
+## Prérequis
+
+- [Bun](https://bun.com) v1.3.6+
+- [Docker](https://www.docker.com)
+- [Bruno](https://www.usebruno.com) pour tester les routes
+
+## Installation
+
+```bash
+# Cloner le projet
+git clone [url-du-repo]
+cd gestireactifs-api
+
+# Installer les dépendances
+bun install
+
+# Copier le fichier d'environnement
+cp .env.example .env
+
+# Démarrer la base de données
+docker compose up -d
+
+# Lancer le serveur
+bun run dev
+```
+
+## Variables d'environnement
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=gestireactifs_user
+DB_PASSWORD=gestireactifs_pass
+DB_NAME=gestireactifs
+PORT=3000
+```
+
+## Routes
+
+### Publiques
+
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| GET | `/api/reactifs` | Liste tous les réactifs |
+| GET | `/api/reactifs/:id` | Récupère un réactif par ID |
+| GET | `/api/reactifs/search?libelle=xxx` | Recherche par libellé |
+| GET | `/api/reactifs/search?order=ASC` | Tri par référence |
+| GET | `/api/stocks` | Liste tous les stocks avec leurs relations |
+| GET | `/api/stocks/:id` | Récupère un stock par ID |
+
+### Privées (clé API requise)
+
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| POST | `/api/reactifs` | Créer un réactif |
+| PUT | `/api/reactifs/:id` | Modifier un réactif |
+| DELETE | `/api/reactifs/:id` | Supprimer un réactif |
+
+## Authentification
+
+Les routes privées nécessitent une clé API, à passer via l'un de ces headers :
+
+```
+Authorization: Bearer test-api-key-123456
+```
+ou
+```
+X-API-Key: test-api-key-123456
+```
+
+Clés disponibles en base pour les tests :
+- `test-api-key-123456` (active)
+- `admin-api-key-789012` (active)
+- `inactive-key-000000` (désactivée)
+
+## Structure du projet
+
+```
+gestireactifs-api/
+├── src/
+│   ├── config/        # Connexion à la base de données
+│   ├── entities/      # Entités TypeORM
+│   ├── repositories/  # Accès aux données
+│   ├── services/      # Logique métier
+│   ├── handlers/      # Traitement des requêtes
+│   ├── routes/        # Définition des routes
+│   ├── middlewares/   # Auth et validation
+│   └── index.ts
+├── bruno-collection/  # Tests Bruno
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+## Commandes utiles
+
+```bash
+# Démarrer la base
+docker compose up -d
+
+# Arrêter la base
+docker compose down
+
+# Réinitialiser la base (supprime les données)
+docker compose down -v && docker compose up -d
+
+# Accéder à MariaDB
+docker exec -it gestireactifs-db mariadb -u gestireactifs_user -pgestireactifs_pass gestireactifs
+```
