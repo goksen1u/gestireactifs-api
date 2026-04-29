@@ -2,6 +2,10 @@
 
 API REST de gestion des stocks de réactifs de laboratoire, développée avec Bun, Hono et TypeORM.
 
+## Réalisation
+
+Ce projet a été réalisé par Betul GOKSEN dans le cadre du Master Science des Données (IDMC), dans le cadre du cours de Programmation Web encadré par Alexandre Leroux.
+
 ## Prérequis
 
 - [Bun](https://bun.com) v1.3.6+
