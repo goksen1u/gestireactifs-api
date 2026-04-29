@@ -12,7 +12,7 @@ API REST de gestion des stocks de réactifs de laboratoire, développée avec Bu
 
 ```bash
 # Cloner le projet
-git clone [url-du-repo]
+git clone https://github.com/goksen1u/gestireactifs-api.git
 cd gestireactifs-api
 
 # Installer les dépendances
@@ -37,6 +37,7 @@ DB_USER=gestireactifs_user
 DB_PASSWORD=gestireactifs_pass
 DB_NAME=gestireactifs
 PORT=3000
+JWT_SECRET=ma_cle_secrete_gestireactifs_2025
 ```
 
 ## Routes
@@ -60,9 +61,20 @@ PORT=3000
 | PUT | `/api/reactifs/:id` | Modifier un réactif |
 | DELETE | `/api/reactifs/:id` | Supprimer un réactif |
 
+### Authentification JWT (bonus)
+
+| Méthode | Route | Description |
+|---------|-------|-------------|
+| POST | `/api/auth/register` | Créer un compte (mot de passe chiffré bcrypt) |
+| POST | `/api/auth/login` | Se connecter, retourne un token JWT (60min) |
+| POST | `/api/reactifs/jwt` | Créer un réactif via token JWT |
+| PUT | `/api/reactifs/jwt/:id` | Modifier un réactif via token JWT |
+| DELETE | `/api/reactifs/jwt/:id` | Supprimer un réactif via token JWT |
+| GET | `/api/reactifs/jwt/me` | Lire les réactifs avec restriction selon le rôle |
+
 ## Authentification
 
-Les routes privées nécessitent une clé API, à passer via l'un de ces headers :
+### Clé API (routes privées)
 
 ```
 Authorization: Bearer test-api-key-123456
@@ -77,6 +89,14 @@ Clés disponibles en base pour les tests :
 - `admin-api-key-789012` (active)
 - `inactive-key-000000` (désactivée)
 
+### JWT (routes bonus)
+
+Se connecter via POST /api/auth/login pour obtenir un token, puis :
+
+```
+Authorization: Bearer [token]
+```
+
 ## Structure du projet
 
 ```
@@ -88,7 +108,7 @@ gestireactifs-api/
 │   ├── services/      # Logique métier
 │   ├── handlers/      # Traitement des requêtes
 │   ├── routes/        # Définition des routes
-│   ├── middlewares/   # Auth et validation
+│   ├── middlewares/   # Auth, JWT et validation
 │   └── index.ts
 ├── bruno-collection/  # Tests Bruno
 ├── docker-compose.yml
