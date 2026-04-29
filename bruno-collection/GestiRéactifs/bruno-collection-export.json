@@ -1,0 +1,685 @@
+{
+  "name": "GestiRéactifs",
+  "version": "1",
+  "items": [
+    {
+      "type": "http",
+      "name": "Avec clé API valide (Bearer Auth)",
+      "filename": "Avec clé API valide (Bearer Auth).bru",
+      "seq": 8,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer test-api-key-123456",
+            "enabled": true
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n    \"reference\": \"DELTEST02\",\n    \"libelle\": \"Reactif pour test DELETE 2\"\n}",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 201",
+            "enabled": true,
+            "uid": "iKe1m1aBXU6XegXGlg6Q2"
+          },
+          {
+            "name": "res.body.reference",
+            "value": "neq  ``",
+            "enabled": true,
+            "uid": "C24TIiDRY4JqXd3llEMHc"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "none"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "CREATE avec clé API invalide",
+      "filename": "CREATE avec clé API invalide.bru",
+      "seq": 12,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"reference\": \"FAIL123\",\n  \"libelle\": \"Ne devrait pas fonctionner\"\n}\n",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 403",
+            "enabled": true,
+            "uid": "S2tiwzNFB8G2OUHJtOLGj"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "bearer",
+          "bearer": {
+            "token": "mauvaise-cle"
+          }
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "CREATE avec clé désactivée",
+      "filename": "CREATE avec clé désactivée.bru",
+      "seq": 13,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 403",
+            "enabled": true,
+            "uid": "6gsPbkZn5tQ23S6KxccB9"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "bearer",
+          "bearer": {
+            "token": "inactive-key-000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "CREATE avec X-API-Key",
+      "filename": "CREATE avec X-API-Key.bru",
+      "seq": 9,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json",
+            "enabled": true
+          },
+          {
+            "name": "X-API-Key",
+            "value": "test-api-key-123456",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n    \"reference\": \"DELTEST02\",\n    \"libelle\": \"Reactif pour test DELETE 2\"\n}\n",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 201",
+            "enabled": true,
+            "uid": "lKlhpj7vub9V3DQih1c4A"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "none"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "CREATE sans clé (doit échouer)",
+      "filename": "CREATE sans clé (doit échouer).bru",
+      "seq": 7,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"reference\": \"NEW123\",\n  \"libelle\": \"Nouveau réactif\",\n  \"classe_IVDR\": \"Classe A\",\n  \"conditionnement\": \"Flacon 50ml\"\n}\n\n  \n",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 401",
+            "enabled": true,
+            "uid": "CURSLS6dT1LfOA0wLQpAl"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "DELETE un réactif",
+      "filename": "DELETE un réactif.bru",
+      "seq": 11,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs/11",
+        "method": "DELETE",
+        "headers": [
+          {
+            "name": "X-API-Key",
+            "value": "test-api-key-123456",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "•\tres.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "11vQuXsc27sGucJxGu7Na"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "bearer",
+          "bearer": {
+            "token": "test-api-key-123456"
+          }
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "GET JWT M",
+      "filename": "GET JWT M.bru",
+      "seq": 17,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs/jwt/me",
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibG9naW4iOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc3NDY4NDIyLCJleHAiOjE3Nzc0NzIwMjJ9.aL0f1ZwHiEy9cixcHZkqKwcoZdWR_rqCy9WXWLS2Mqc",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "mfPpGdkOGyeBaAXFhc7xR"
+          },
+          {
+            "name": "res.body.user.id",
+            "value": "neq 0",
+            "enabled": true,
+            "uid": "E0TzdI65IKTVANb8OFRUR"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "Liste tous les réactifs",
+      "filename": "Liste tous les réactifs.bru",
+      "seq": 3,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "0kawZMOShJJZCm4MYfTIn"
+          },
+          {
+            "name": "res.body[0].id_reactif",
+            "value": "neq 0",
+            "enabled": true,
+            "uid": "i8jP8ffQPOOmBcJ0V6p7y"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "POST JWT Create",
+      "filename": "POST JWT Create.bru",
+      "seq": 16,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs/jwt",
+        "method": "POST",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibG9naW4iOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc3NDY4NDIyLCJleHAiOjE3Nzc0NzIwMjJ9.aL0f1ZwHiEy9cixcHZkqKwcoZdWR_rqCy9WXWLS2Mqc",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n    \"reference\": \"JWTTEST02\",\n    \"libelle\": \"Reactif cree via JWT\"\n}",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 201",
+            "enabled": true,
+            "uid": "Fz6X3UFO7Ue1Or0wYPN9n"
+          },
+          {
+            "name": "res.body.reference",
+            "value": "neq",
+            "enabled": true,
+            "uid": "37X9gdf80Te82wnzdPEEN"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "POST Login",
+      "filename": "POST Login.bru",
+      "seq": 15,
+      "request": {
+        "url": "http://localhost:3000/api/auth/login",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n    \"login\": \"testuser\",\n    \"password\": \"monmotdepasse123\"\n}",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "JfBgrAFbk3p8lYAXzWz0L"
+          },
+          {
+            "name": "res.body.token",
+            "value": "neq",
+            "enabled": true,
+            "uid": "QsDrtzed0IYYGW4F7nt1E"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "POST Register",
+      "filename": "POST Register.bru",
+      "seq": 14,
+      "request": {
+        "url": "http://localhost:3000/api/auth/register",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n    \"login\": \"testuser1\",\n    \"password\": \"monmotdepasse123\"\n}",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 201",
+            "enabled": true,
+            "uid": "jj48O4MGIfNmk5keZoso5"
+          },
+          {
+            "name": "res.body.login",
+            "value": "neq",
+            "enabled": true,
+            "uid": "sdK5jcUEV8Js1AleeszFq"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "Recherche par libellé",
+      "filename": "Recherche par libellé.bru",
+      "seq": 6,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs/search?libelle=test",
+        "method": "GET",
+        "headers": [],
+        "params": [
+          {
+            "name": "libelle",
+            "value": "test",
+            "type": "query",
+            "enabled": true
+          }
+        ],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "f2T0UIs7x0CQFS2wZKO9l"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "Réactif par ID",
+      "filename": "Réactif par ID.bru",
+      "seq": 5,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs/1",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "AvQAD4FrYUZhyUK6kaUoI"
+          },
+          {
+            "name": "res.body.id_reactif",
+            "value": "neq 0",
+            "enabled": true,
+            "uid": "HzAbIlgDjGvKNIxYAmjf6"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "Tous les stocks avec relations",
+      "filename": "Tous les stocks avec relations.bru",
+      "seq": 4,
+      "request": {
+        "url": "http://localhost:3000/api/stocks",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "Okc6oKDBvswLuMltmTG7R"
+          },
+          {
+            "name": "res.body[0].id_fact",
+            "value": "neq 0",
+            "enabled": true,
+            "uid": "mTLt40h8xpGg83uiyLC8R"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "Tous les stocks",
+      "filename": "Tous les stocks.bru",
+      "seq": 2,
+      "request": {
+        "url": "http://localhost:3000/api/stocks",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "body": {
+          "mode": "none",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "EVVoRpvJhYQ0erDESaMq3"
+          },
+          {
+            "name": "res.body[0].id_fact",
+            "value": "neq 0",
+            "enabled": true,
+            "uid": "dtwCYZxNQWLkQ6eho6Zvb"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "inherit"
+        }
+      }
+    },
+    {
+      "type": "http",
+      "name": "UPDATE un réactif",
+      "filename": "UPDATE un réactif.bru",
+      "seq": 10,
+      "request": {
+        "url": "http://localhost:3000/api/reactifs/1",
+        "method": "PUT",
+        "headers": [
+          {
+            "name": "content-Type",
+            "value": "application/json",
+            "enabled": true
+          }
+        ],
+        "params": [],
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"libelle\": \"Réactif modifié\",\n  \"conditionnement\": \"Flacon 200ml\"\n}\n",
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "file": []
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true,
+            "uid": "591z1nTuqsi0aDgSwTwiZ"
+          }
+        ],
+        "tests": "",
+        "docs": "",
+        "auth": {
+          "mode": "bearer",
+          "bearer": {
+            "token": "test-api-key-123456"
+          }
+        }
+      }
+    }
+  ],
+  "environments": [],
+  "brunoConfig": {
+    "version": "1",
+    "name": "GestiRéactifs",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ],
+    "size": 0.004696846008300781,
+    "filesCount": 16
+  }
+}
