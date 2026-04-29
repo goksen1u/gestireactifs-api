@@ -1,0 +1,16 @@
+meta {
+  name: Tous les stocks avec relations
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:3000/api/stocks
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+  res.body[0].id_fact: neq 0
+}

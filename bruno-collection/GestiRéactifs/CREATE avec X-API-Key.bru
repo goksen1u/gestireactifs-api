@@ -1,0 +1,28 @@
+meta {
+  name: CREATE avec X-API-Key
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:3000/api/reactifs
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-API-Key: test-api-key-123456
+}
+
+body:json {
+  {
+      "reference": "DELTEST02",
+      "libelle": "Reactif pour test DELETE 2"
+  }
+  
+}
+
+assert {
+  res.status: eq 201
+}

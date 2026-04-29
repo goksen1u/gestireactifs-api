@@ -1,0 +1,20 @@
+meta {
+  name: GET JWT M
+  type: http
+  seq: 17
+}
+
+get {
+  url: http://localhost:3000/api/reactifs/jwt/me
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibG9naW4iOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc3NDY4NDIyLCJleHAiOjE3Nzc0NzIwMjJ9.aL0f1ZwHiEy9cixcHZkqKwcoZdWR_rqCy9WXWLS2Mqc
+}
+
+assert {
+  res.status: eq 200
+  res.body.user.id: neq 0
+}

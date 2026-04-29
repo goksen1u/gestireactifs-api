@@ -1,0 +1,27 @@
+meta {
+  name: POST JWT Create
+  type: http
+  seq: 16
+}
+
+post {
+  url: http://localhost:3000/api/reactifs/jwt
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibG9naW4iOiJ0ZXN0dXNlciIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc3NDY4NDIyLCJleHAiOjE3Nzc0NzIwMjJ9.aL0f1ZwHiEy9cixcHZkqKwcoZdWR_rqCy9WXWLS2Mqc
+}
+
+body:json {
+  {
+      "reference": "JWTTEST01",
+      "libelle": "Reactif cree via JWT"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.reference: neq 
+}

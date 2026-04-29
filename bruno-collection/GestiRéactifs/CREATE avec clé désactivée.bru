@@ -1,0 +1,23 @@
+meta {
+  name: CREATE avec clé désactivée
+  type: http
+  seq: 13
+}
+
+post {
+  url: http://localhost:3000/api/reactifs
+  body: none
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: inactive-key-000000
+}
+
+assert {
+  res.status : eq 403
+}

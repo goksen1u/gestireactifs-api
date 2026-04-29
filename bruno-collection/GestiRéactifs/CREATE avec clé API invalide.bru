@@ -1,0 +1,31 @@
+meta {
+  name: CREATE avec clé API invalide
+  type: http
+  seq: 12
+}
+
+post {
+  url: http://localhost:3000/api/reactifs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: mauvaise-cle
+}
+
+body:json {
+  {
+    "reference": "FAIL123",
+    "libelle": "Ne devrait pas fonctionner"
+  }
+  
+}
+
+assert {
+  res.status : eq 403
+}

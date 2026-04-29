@@ -1,0 +1,23 @@
+meta {
+  name: POST Register
+  type: http
+  seq: 14
+}
+
+post {
+  url: http://localhost:3000/api/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "login": "testuser1",
+      "password": "monmotdepasse123"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.login: neq 
+}

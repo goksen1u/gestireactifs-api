@@ -1,0 +1,31 @@
+meta {
+  name: UPDATE un réactif
+  type: http
+  seq: 10
+}
+
+put {
+  url: http://localhost:3000/api/reactifs/1
+  body: json
+  auth: bearer
+}
+
+headers {
+  content-Type: application/json
+}
+
+auth:bearer {
+  token: test-api-key-123456
+}
+
+body:json {
+  {
+    "libelle": "Réactif modifié",
+    "conditionnement": "Flacon 200ml"
+  }
+  
+}
+
+assert {
+  res.status: eq 200
+}

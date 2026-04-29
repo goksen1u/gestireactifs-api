@@ -1,0 +1,27 @@
+meta {
+  name: CREATE sans clé (doit échouer)
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:3000/api/reactifs
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "reference": "NEW123",
+    "libelle": "Nouveau réactif",
+    "classe_IVDR": "Classe A",
+    "conditionnement": "Flacon 50ml"
+  }
+  
+    
+  
+}
+
+assert {
+  res.status : eq 401
+}

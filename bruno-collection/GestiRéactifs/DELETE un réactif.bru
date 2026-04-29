@@ -1,0 +1,23 @@
+meta {
+  name: DELETE un réactif
+  type: http
+  seq: 11
+}
+
+delete {
+  url: http://localhost:3000/api/reactifs/11
+  body: none
+  auth: bearer
+}
+
+headers {
+  X-API-Key: test-api-key-123456
+}
+
+auth:bearer {
+  token: test-api-key-123456
+}
+
+assert {
+  •	res.status: eq 200
+}
