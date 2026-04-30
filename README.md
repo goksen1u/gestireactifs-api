@@ -104,20 +104,48 @@ Authorization: Bearer [token]
 ## Structure du projet
 
 ```
-gestireactifs-api/
+Gestireactifs-api/
 ├── src/
-│   ├── config/        # Connexion à la base de données
-│   ├── entities/      # Entités TypeORM
-│   ├── repositories/  # Accès aux données
-│   ├── services/      # Logique métier
-│   ├── handlers/      # Traitement des requêtes
-│   ├── routes/        # Définition des routes
-│   ├── middlewares/   # Auth, JWT et validation
-│   └── index.ts
-├── bruno-collection/  # Tests Bruno
+│   ├── config/
+│   │   └── database.ts          # Connexion TypeORM + initializeDatabase ()
+│   ├── entities/
+│   │   ├── ApiKey.ts            # Table api_keys
+│   │   ├── DimFournisseur.ts    # Table dim_fournisseur
+│   │   ├── DimLieuStockage.ts   # Table dim_lieu_stockage
+│   │   ├── DimLot.ts            # Table dim_lot
+│   │   ├── DimReactif.ts        # Table dim_reactif
+│   │   ├── DimTemps.ts          # Table dim_temps
+│   │   ├── DimUtilisateur.ts    # Table dim_utilisateur
+│   │   ├── FaitsStock.ts        # Table faits_stock (table centrale)
+│   │   └── User.ts              # Table users (bonus JWT)
+│   ├── handlers/
+│   │   ├── AuthHandler.ts       # Gestion register/login (bonus)
+│   │   ├── FaitsStockHandler.ts # Gestion des stocks
+│   │   └── ReactifHandler.ts    # Gestion des reactifs
+│   ├── middlewares/
+│   │   ├── authMiddleware.ts    # Verification cle API
+│   │   ├── errorHandler.ts      # Gestion globale des erreurs
+│   │   ├── jwtMiddleware.ts     # Verification token JWT (bonus)
+│   │   └── validators.ts        # Schemas Zod
+│   ├── repositories/
+│   │   ├── FaitsStockRepository.ts
+│   │   ├── ReactifRepository.ts
+│   │   └── UserRepository.ts    # (bonus)
+│   ├── routes/
+│   │   ├── authRoutes.ts        # (bonus)
+│   │   ├── reactifRoutes.ts
+│   │   └── stockRoutes.ts
+│   ├── services/
+│   │   ├── AuthService.ts       # (bonus)
+│   │   ├── FaitsStockService.ts
+│   │   └── ReactifService.ts
+│   └── index.ts                 # Point d'entrée
+├── bruno-collection/            # Tests Bruno
 ├── docker-compose.yml
+├── export.sql                   # Export de la base de donnees
 ├── .env.example
 └── README.md
+
 ```
 
 ## Commandes utiles
